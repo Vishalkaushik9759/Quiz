@@ -1,0 +1,101 @@
+<!DOCTYPE>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/css/tableview.css}"/>
+
+  <!-- Latest compiled and minified CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+  <!-- Optional theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+  <!-- Latest compiled and minified JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <!-- Custom Styles -->
+  <script th:src="@{/js/HomePage.js}"></script>
+  <script th:src="@{/js/QuestionHomePage.js}"></script>
+
+</head>
+<style>
+    .fixTableHead {
+      overflow-y: auto;
+      height: 514px;
+    }
+    .fixTableHead thead th {
+      position: sticky;
+      top: 0;
+    }
+  </style>
+<body>
+
+<h1>Question Data</h1>
+
+<div class="row">
+  <a href="javascript:void(0)" onClick="questionForm();" class="btn btn-primary a-btn-slide-text">
+    <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+    <span><strong>Add</strong></span>
+  </a>
+  <a href="javascript:void(0)" onClick="beforeViewQuestion();" class="btn btn-primary a-btn-slide-text">
+    <span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span>
+    <span><strong>View</strong></span>
+  </a>
+</div>
+<div class="fixTableHead">
+  <table id="tableId">
+    <thead>
+    <tr>
+      <th style="text-align: center;">S.No</th>
+      <th style="text-align: center;">Question</th>
+      <th style="text-align: center;">Type</th>
+      <th style="text-align: center;">Options</th>
+      <th style="text-align: center;">Answer</th>
+      <th style="text-align: center;">Status</th>
+      <th style="text-align: center;">Action</th>
+    </tr>
+    </thead>
+    <tr th:each="data: ${questionList}">
+      <td th:text="${data.id}"></td>
+      <td th:text="${data.Question}"></td>
+      <td th:text="${data.Type}"></td>
+      <td th:text="${data.Options}"></td>
+      <td th:text="${data.Answer}"></td>
+      <td th:text="${data.Status}"></td>
+      <td>
+        <ul class="list-inline m-0">
+          <li class="list-inline-item">
+            <a href="javascript:void(0)" th:attr="onclick=|deleteQuestion('${data.id}')|" class="btn btn-danger a-btn-slide-text">
+              <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+              <span><strong>Delete</strong></span>
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="questionDiv"  role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #4cab6e;;color: white;">
+        <button type="button" class="close" onClick="modalView('questionDiv');" >&times;</button>
+        <h4 class="modal-title">Add Question</h4>
+      </div>
+      <div class="modal-body" id="questDiv" style="width: 100%;height: 100%;">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" onClick="modalView('questionDiv');">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

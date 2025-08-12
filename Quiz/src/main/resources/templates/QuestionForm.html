@@ -1,0 +1,51 @@
+<form id="questionForm" name="questionForm"  action="#" method="post" onsubmit="return false;">
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label>Question</label>
+      <input type="text" class="form-control" id="question_name" name="question_name" placeholder="Question Name" required="true">
+    </div>
+    <div class="form-group col-md-6">
+      <label>Type</label>
+      <select name="type" id="type" class="form-control">
+        <option value="-1">Select</option>
+        <option value="Checkbox">Checkbox</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label>Options1</label>
+      <input type="text" class="form-control" id="Options1" name="Options1"  placeholder="Option1" required="true">
+    </div>
+    <div class="form-group col-md-6">
+      <label>Options2</label>
+      <input type="text" class="form-control" id="Options2" name="Options2"  placeholder="Option2" required="true">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label>Options3</label>
+      <input type="text" class="form-control" id="Options3" name="Options3"  placeholder="Option3" required="true">
+    </div>
+    <div class="form-group col-md-6">
+      <label>Options4</label>
+      <input type="text" class="form-control" id="Options4" name="Options4"  placeholder="Option4" required="true">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-12">
+      <label>Right Answer</label>
+      <input type="text" class="form-control" id="answer" name="answer" placeholder="answer" required="true">
+    </div>
+    <div class="form-group col-md-12">
+      <label id="showMessage" style="color:blue;"></label>
+    </div>
+  </div>
+
+
+  <button type="submit" class="btn btn-primary" onClick="submitFormQuestion();">Submit</button>
+  <input type = "button" class="btn btn-danger" onclick = "ResetForm('questionForm')" value = "Reset" >
+</form>

@@ -1,0 +1,20 @@
+<div class="fixTableHead">
+    <table id="tableId">
+        <thead>
+        <tr>
+            <th style="text-align: center;">S.No</th>
+            <th style="text-align: center;">Question Name</th>
+            <th style="text-align: center;">Right Answer</th>
+            <th style="text-align: center;">Student Answer</th>
+            <th style="text-align: center;">Status</th>
+        </tr>
+        </thead>
+        <tr th:each="data: ${ResultList}">
+            <td th:text="${data.id}"></td>
+            <td th:text="${data.Name}"></td>
+            <td th:text="${data.CorrectAnswer}"></td>
+            <td th:text="${data.StudentAnswer}"></td>
+            <td th:text="${data.Status}"></td>
+        </tr>
+    </table>
+</div>

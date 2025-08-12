@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script th:src="@{/js/ResultView.js}"></script>
+    <style>
+body {font-family: Arial, Helvetica, sans-serif;}
+* {box-sizing: border-box;}
+
+input[type=radio], select, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  resize: vertical;
+}
+
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+.container {
+  border-radius: 5px;
+  background-color: #ddd;
+  padding: 20px;
+}
+</style>
+</head>
+<body style="background-color: #04AA6D;">
+<div id="QuestionDiv">
+<h2>Hi, <label th:text="${Name}"></label> Welcome to Quiz.</h2>
+
+<div class="container" style="font-size: larger;">
+    <form id="questionQuizForm" name="questionQuizForm" action="#" method="post" onsubmit="return false;">
+        <input id="QuestionId" name="QuestionId" type="hidden" th:value="${QuestionId}"/>
+        <input id="StudentId" name="StudentId" type="hidden" th:value="${StudentId}"/>
+        <div  th:each="data: ${QuestionList}">
+           <label style="font-weight: 600;" th:text="${data.Question}"></label>
+            <br>
+            <div  th:each="list: ${data.OptionList}">
+                <input type="radio" th:id="${data.id}" th:name="${data.id}" th:value="${list}">
+                <label th:for="${data.id}" th:text="${list}"></label><br>
+            </div>
+            <br>
+        </div>
+        <br>
+        <div style="text-align: -webkit-center;">
+            <input type="submit" onClick="submitQuizQuestion();" value="Submit">
+        </div>
+    </form>
+</div>
+</div>
+<div id="ThankuDiv">
+</div>
+</body>
+</html>

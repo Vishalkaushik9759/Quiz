@@ -1,0 +1,29 @@
+<form id="studentFormEdit" name="studentFormEdit"  action="#" method="post" onsubmit="return false;">
+    <input id="id" name="id" type="hidden" th:value="${id}"/>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label>Name</label>
+            <input type="text" class="form-control" th:value="${name}" id="student_name" name="student_name" placeholder="Name" required="true">
+        </div>
+        <div class="form-group col-md-6">
+            <label>Roll No</label>
+            <input type="number" class="form-control"  th:value="${roll_no}" id="roll_no" name="roll_no"  placeholder="Roll No" required="true">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label>Mobile No</label>
+            <input type="number" class="form-control" th:value="${mobile_no}" id="mobile_no" name="mobile_no" placeholder="Mobile No" required="true">
+        </div>
+        <div class="form-group col-md-6">
+            <label>DOB</label>
+            <input type="text" class="form-control" th:value="${dob}" id="student_dob" name="student_dob" placeholder="DD/YY/MM" required="true">
+        </div>
+        <div class="form-group col-md-12">
+            <label id="showMessage" style="color:blue;"></label>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary" onClick="submitEditForm();">Submit</button>
+    <input type = "button" class="btn btn-danger" onclick = "ResetEditForm('studentFormEdit')" value = "Reset" >
+</form>

@@ -1,0 +1,55 @@
+CREATE TABLE question (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+    question VARCHAR(255) NOT NULL,       -- The name or text of the question
+    ques_type VARCHAR(100) NOT NULL,                -- Type of question (e.g., multiple choice, true/false)
+    options VARCHAR(255),
+    answer VARCHAR(255),
+    status VARCHAR(20)
+
+);
+
+
+CREATE TABLE result_view (
+    id INT AUTO_INCREMENT PRIMARY KEY,       -- Unique identifier for each entry
+    stu_id VARCHAR(255) NOT NULL,            -- Student ID
+    question_ans_json VARCHAR(255) NOT NULL,         -- JSON field for answers
+    total_question VARCHAR(255) NOT NULL,             -- Total number of questions
+    attempt_question VARCHAR(255) NOT NULL,           -- Number of questions attempted
+    correct_question VARCHAR(255) NOT NULL,           -- Number of questions answered correctly
+    status VARCHAR(50) NOT NULL,             -- Status of the result (e.g., Passed, Failed)
+    insert_date VARCHAR(255) NOT NULL,               -- Date of the result entry
+    insert_time VARCHAR(255) NOT NULL,               -- Time of the result entry
+    ques_id VARCHAR(255) NULL                     -- Question ID associated with the result
+);
+
+
+create table student_account(
+id INT AUTO_INCREMENT PRIMARY KEY,
+name varchar(255),
+roll_no varchar(255),
+mobile_no varchar(255),
+DOB varchar(255),
+status varchar(255),
+insert_date varchar(255),
+insert_time Time,
+user varchar(100)
+);
+
+CREATE TABLE quiz_link (
+    link_id INT AUTO_INCREMENT PRIMARY KEY,    -- Unique identifier for each link
+    stu_id INT NOT NULL,
+    student INT NOT NULL,    -- Foreign key linking to a student ID
+    link VARCHAR(255) NOT NULL,                -- URL or link for the quiz
+    status VARCHAR(50) ,       -- Status (e.g., active, inactive), with a default value
+    insert_date DATE NOT NULL,                 -- Date of record insertion
+    insert_time TIME NOT NULL,                 -- Time of record insertion
+    check_flag TINYINT(1)           -- Boolean flag (0 or 1) to indicate status
+);
+
+
+
+
+create table user_account(
+userName varchar(25),
+pass varchar(25)
+);

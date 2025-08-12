@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+
+    <script type="text/javascript" src="/js/jquery.js"></script>
+    <script type="text/javascript" src="/js/jquery.min.js"></script>
+
+    <!-- Custom Styles -->
+    <script th:src="@{/js/HomePage.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/HomeStyle.css}"/>
+</head>
+<body>
+<nav>
+    <div class="menu">
+        <div class="logo">
+            <a href="#">Quiz System</a>
+        </div>
+        <ul>
+            <li><a href="javascript:void(0)" onClick="home();" >Home</a></li>
+            <li><a href="javascript:void(0)" onClick="studentRegistration();">Add Student</a></li>
+            <li><a href="javascript:void(0)" onClick="beforeViewQuestion();">Question</a></li>
+            <li><a href="javascript:void(0)" onClick="beforeViewResultView();">Result View</a></li>
+            <li><a href="/login" >Logout</a></li>
+        </ul>
+    </div>
+</nav>
+<div class="img"></div>
+<div class="center">
+        <div id="HomeDiv">
+            <div class="title">Welcome to</div>
+            <div class="sub_title">Online Quiz Management System</div>
+            <span class="text1">Quiz</span>
+            <p style="margin-top: 23%;">
+                An educational quiz is an easy, yet effective way to check learners' knowledge. By
+                transforming the system online, you can build the assessment process even
+                easier.
+            </p>
+            <p>
+                The Quiz Management System aims at the participant assessment programs
+                carried out in the organization by conducting Quizzes. The system focuses on
+                building a well-defined exam/quiz for individuals.
+            </p>
+        </div>
+     <div id="masterDiv"></div>
+</div>
+</body>
+</html>

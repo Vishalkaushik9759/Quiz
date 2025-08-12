@@ -1,0 +1,28 @@
+<form id="studentForm" name="studentForm"  action="#" method="post" onsubmit="return false;">
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label>Name</label>
+      <input type="text" class="form-control" id="student_name" name="student_name" placeholder="Name" required="true">
+    </div>
+    <div class="form-group col-md-6">
+      <label>Roll No</label>
+      <input type="number" class="form-control" id="roll_no" name="roll_no"  placeholder="Roll No" required="true">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label>Mobile No</label>
+      <input type="number" class="form-control" id="mobile_no" name="mobile_no" placeholder="Mobile No" required="true">
+    </div>
+    <div class="form-group col-md-6">
+      <label>DOB</label>
+      <input type="text" class="form-control" id="student_dob" name="student_dob" placeholder="DD/YY/MM" required="true">
+    </div>
+    <div class="form-group col-md-12">
+      <label id="showMessage" style="color:blue;"></label>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary" onClick="submitForm();">Submit</button>
+  <input type = "button" class="btn btn-danger" onclick = "ResetForm('studentForm')" value = "Reset" >
+</form>
